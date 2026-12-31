@@ -1,0 +1,39 @@
+{
+  "name": "rag-workstation",
+  "version": "0.1.0",
+  "description": "Local-first RAG document workstation",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron . --dev",
+    "build": "electron-builder",
+    "frontend:dev": "cd ../frontend && npm run dev",
+    "frontend:build": "cd ../frontend && npm run build"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.ragworkstation.app",
+    "productName": "RAG Workstation",
+    "directories": {
+      "output": "../../dist-electron"
+    },
+    "files": [
+      "src/**/*",
+      "../frontend/dist/**/*",
+      "../backend/**/*",
+      "!../backend/__pycache__",
+      "!../**/*.pyc"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.env
+*.env
+*.log
+*.sqlite3
+*.db
+
+# Never commit documents or client data
+*.pdf
+*.docx
+*.xlsx
+*.xls
+*.csv
+Mandanten/
+data/

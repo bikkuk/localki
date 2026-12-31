@@ -1,0 +1,27 @@
+# Normalize line endings (PROJECT.md 6.11): LF in repo and working tree,
+# except Windows batch files which need CRLF to run reliably.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets — never normalize
+*.xlsx binary
+*.xls binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.db binary
+*.sqlite3 binary
+*.woff binary
+*.woff2 binary
+
+# DATEV fixtures are byte-pinned (5.7a): CRLF and cp1252 are part of what the
+# tests assert. Normalizing line endings here silently breaks the format pin.
+backend/engines/spreadsheet/tests/fixtures/datev_*.csv binary
+backend/engines/spreadsheet/tests/fixtures/datev_*.txt binary
+backend/app/datev/columns_v700.txt binary
